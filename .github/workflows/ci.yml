@@ -78,7 +78,7 @@ jobs:
 
       - name: Upload test results
         if: failure()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: test-results-${{ matrix.os }}-${{ matrix.compiler }}
           path: build/**/Testing/
@@ -163,7 +163,7 @@ jobs:
         run: cmake --build --preset ninja-ci --target docs
 
       - name: Upload docs artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: mkdocs-site
           path: build/mkdocs
